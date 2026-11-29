@@ -20,7 +20,7 @@ def test_fala_proibida_da_persona_e_apontada():
 
 
 def _av(nota: int) -> Avaliacao:
-    return Avaliacao({d: nota for d in DIMENSOES}, {d: [] for d in DIMENSOES})
+    return Avaliacao(dict.fromkeys(DIMENSOES, nota),{d: [] for d in DIMENSOES})
 
 
 def test_relatorio_lista_dicas_quando_ha_nota_baixa():
