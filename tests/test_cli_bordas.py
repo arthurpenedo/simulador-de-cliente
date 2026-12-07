@@ -42,6 +42,15 @@ def test_saida_dentro_de_arquivo_devolve_2_sem_traceback(tmp_path, capsys):
     assert "passa por um arquivo" in capsys.readouterr().err
 
 
+def test_avaliar_sem_fala_do_atendente_da_erro_em_vez_de_nota(tmp_path, capsys):
+    for conteudo in ([], [{"autor": "cliente", "texto": "Oi"}], [{"autor": "atendente", "texto": 5}, 3, None]):
+        arq = tmp_path / "conversa.json"
+        arq.write_text(json.dumps(conteudo), encoding="utf-8")
+        assert main(["avaliar", str(arq)]) == 2
+        captura = capsys.readouterr()
+        assert "Nenhuma fala do atendente" in captura.err and "Total" not in captura.out
+
+
 def test_avaliar_ignora_fala_com_texto_que_nao_e_string(tmp_path, capsys):
     arq = tmp_path / "conversa.json"
     arq.write_text(json.dumps([

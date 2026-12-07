@@ -91,6 +91,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         falas = [d["texto"] for d in dados if isinstance(d, dict) and d.get("autor") == "atendente"
                  and isinstance(d.get("texto"), str)]
+        if not falas:
+            print("Nenhuma fala do atendente no arquivo: não há o que avaliar.", file=sys.stderr)
+            return 2
         print(relatorio(avaliar_turnos(falas)))
     elif args.cmd == "benchmark":
         if args.simulacoes < 1 or args.dialogos < 1:
