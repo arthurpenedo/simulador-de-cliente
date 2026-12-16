@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import __version__
 from .backends import criar_backend
 from .benchmark import rodar
 from .personas import PERSONAS
@@ -23,6 +24,7 @@ def _atendente_humano(historico) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="simulador-de-cliente")
+    p.add_argument("--version", action="version", version=f"simulador-de-cliente {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("personas", help="lista as personas de cliente")
