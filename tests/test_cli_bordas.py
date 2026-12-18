@@ -60,3 +60,17 @@ def test_avaliar_ignora_fala_com_texto_que_nao_e_string(tmp_path, capsys):
     ]), encoding="utf-8")
     assert main(["avaliar", str(arq)]) == 0
     assert "empatia" in capsys.readouterr().out
+
+
+class _ClienteQueQuebraOPapel:
+    def responder(self, persona, historico, humor):
+        return "Como assistente, posso ajudar você com isso."
+
+
+def test_treinar_mostra_as_falas_do_cliente_fora_do_papel(monkeypatch, capsys):
+    from simulador_de_cliente import cli
+
+    monkeypatch.setattr(cli, "criar_backend", lambda motor, modelo: _ClienteQueQuebraOPapel())
+    assert main(["treinar", "irritado", "--auto", "regular", "--max-turnos", "2"]) == 0
+    saida = capsys.readouterr().out
+    assert "Falas do cliente fora do papel:" in saida and "quebrou o papel" in saida
